@@ -2,3 +2,17 @@ rootProject.name = "TVBox"
 include ':app'
 include ':quickjs'
 include ':pyramid'
+
+// my影视 CI diagnostics: surface build failure cause as Actions annotation
+gradle.buildFinished { result ->
+    if (result.failure != null) {
+        def msgs = []
+        def t = result.failure
+        while (t != null && msgs.size() < 6) {
+            msgs << (t.class.simpleName + ": " + String.valueOf(t.message).take(400))
+            t = t.cause
+        }
+        def text = msgs.join(" || ").replace("\n", " ").replace("\r", " ")
+        println "::error title=MYTV_BUILD_FAILURE::" + text.take(1800)
+    }
+}
