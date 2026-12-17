@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splashRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/my_splash_bg"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/splashBrand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-black"
+        android:text="my影视"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/ts_50"
+        android:textStyle="bold" />
+
+    <View
+        android:id="@+id/splashLine"
+        android:layout_width="@dimen/vs_240"
+        android:layout_height="@dimen/vs_4"
+        android:layout_marginTop="@dimen/vs_25"
+        android:layout_marginBottom="@dimen/vs_25"
+        android:background="#2E9BFF" />
+
+    <TextView
+        android:id="@+id/splashSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="直播 · 点播 · 自建源"
+        android:textColor="#B9C7DE"
+        android:textSize="@dimen/ts_26" />
+</LinearLayout>

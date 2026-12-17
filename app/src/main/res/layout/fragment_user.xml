@@ -13,6 +13,69 @@
     android:paddingRight="@dimen/vs_40"
     android:paddingBottom="@dimen/vs_20">
 
+    <!-- my影视 Hero 大横幅：热门前几条海报轮播，数据为空时隐藏 -->
+    <FrameLayout
+        android:id="@+id/heroLayout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/vs_260"
+        android:layout_marginLeft="@dimen/vs_20"
+        android:layout_marginRight="@dimen/vs_20"
+        android:layout_marginBottom="@dimen/vs_10"
+        android:background="@drawable/my_hero_frame"
+        android:clickable="true"
+        android:focusable="true"
+        android:nextFocusDown="@id/tvHistory"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/heroImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/my_hero_overlay" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|left"
+            android:layout_marginLeft="@dimen/vs_40"
+            android:layout_marginBottom="@dimen/vs_25"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/heroTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/ts_34"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/heroRate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/vs_5"
+                android:textColor="#FFC24D"
+                android:textSize="@dimen/ts_22" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/heroDots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|right"
+            android:layout_marginRight="@dimen/vs_40"
+            android:layout_marginBottom="@dimen/vs_25"
+            android:textColor="#B9C7DE"
+            android:textSize="@dimen/ts_22" />
+    </FrameLayout>
+
     <LinearLayout
         android:id="@+id/tvUserHome"
         android:layout_width="wrap_content"
@@ -33,7 +96,7 @@
             android:clickable="false"
             android:focusable="true"
             android:minWidth="@dimen/vs_150"
-            android:nextFocusUp="@id/mGridViewCategory"
+            android:nextFocusUp="@id/heroLayout"
             android:orientation="horizontal"
             android:padding="@dimen/vs_15">
 
@@ -314,7 +377,7 @@
     <com.owen.tvrecyclerview.widget.TvRecyclerView
         android:id="@+id/tvHotListForLine"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/vs_440"
+        android:layout_height="@dimen/vs_400"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:orientation="horizontal"

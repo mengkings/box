@@ -2,8 +2,14 @@ package com.github.tvbox.osc.ui.fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.animation.BounceInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
@@ -32,6 +38,8 @@ import com.orhanobut.hawk.Hawk;
 import com.owen.tvrecyclerview.widget.TvRecyclerView;
 import com.owen.tvrecyclerview.widget.V7GridLayoutManager;
 
+import androidx.recyclerview.widget.RecyclerView;
+
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
@@ -57,6 +65,25 @@ public class UserFragment extends BaseLazyFragment implements View.OnClickListen
     private List<Movie.Video> homeSourceRec;
     public static TvRecyclerView tvHotListForGrid;
     public static TvRecyclerView tvHotListForLine;
+
+    // my影视 Hero 大横幅
+    private FrameLayout heroLayout;
+    private ImageView heroImage;
+    private TextView heroTitle;
+    private TextView heroRate;
+    private TextView heroDots;
+    private final List<Movie.Video> heroItems = new ArrayList<>();
+    private int heroIndex = 0;
+    private final Handler heroHandler = new Handler(Looper.getMainLooper());
+    private final Runnable heroRotate = new Runnable() {
+        @Override
+        public void run() {
+            if (heroItems.size() > 1) {
+                showHero((heroIndex + 1) % heroItems.size(), true);
+            }
+            heroHandler.postDelayed(this, 5000);
+        }
+    };
 
     public static UserFragment newInstance() {
         return new UserFragment();
@@ -133,6 +160,7 @@ public class UserFragment extends BaseLazyFragment implements View.OnClickListen
         tvHistory.setOnFocusChangeListener(focusChangeListener);
         tvPush.setOnFocusChangeListener(focusChangeListener);
         tvCollect.setOnFocusChangeListener(focusChangeListener);
+        initHero();
         tvHotListForLine = findViewById(R.id.tvHotListForLine);
         tvHotListForGrid = findViewById(R.id.tvHotListForGrid);
         tvHotListForGrid.setHasFixedSize(true);
@@ -208,6 +236,23 @@ public class UserFragment extends BaseLazyFragment implements View.OnClickListen
             }
         });
         
+        homeHotVodAdapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
+            @Override
+            public void onChanged() {
+                refreshHero();
+            }
+
+            @Override
+            public void onItemRangeInserted(int positionStart, int itemCount) {
+                refreshHero();
+            }
+
+            @Override
+            public void onItemRangeRemoved(int positionStart, int itemCount) {
+                refreshHero();
+            }
+        });
+
         tvHistory.setOnLongClickListener(new View.OnLongClickListener() {
         	@Override
             public boolean onLongClick(View v) {
@@ -262,6 +307,127 @@ public class UserFragment extends BaseLazyFragment implements View.OnClickListen
         } else {
             tvHotListForGrid.setVisibility(View.GONE);
             tvHotListForLine.setVisibility(View.VISIBLE);
+        }
+    }
+
+
+    private void initHero() {
+        heroLayout = findViewById(R.id.heroLayout);
+        heroImage = findViewById(R.id.heroImage);
+        heroTitle = findViewById(R.id.heroTitle);
+        heroRate = findViewById(R.id.heroRate);
+        heroDots = findViewById(R.id.heroDots);
+        if (heroLayout == null) return;
+        heroLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openHero();
+            }
+        });
+        heroLayout.setOnKeyListener(new View.OnKeyListener() {
+            @Override
+            public boolean onKey(View v, int keyCode, KeyEvent event) {
+                if (event.getAction() != KeyEvent.ACTION_DOWN || heroItems.size() < 2) return false;
+                if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
+                    showHero((heroIndex - 1 + heroItems.size()) % heroItems.size(), true);
+                    return true;
+                } else if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) {
+                    showHero((heroIndex + 1) % heroItems.size(), true);
+                    return true;
+                }
+                return false;
+            }
+        });
+        heroLayout.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                float scale = hasFocus ? 1.015f : 1.0f;
+                v.animate().scaleX(scale).scaleY(scale).setDuration(250).start();
+            }
+        });
+    }
+
+    private void refreshHero() {
+        if (heroLayout == null || homeHotVodAdapter == null) return;
+        heroItems.clear();
+        List<Movie.Video> data = homeHotVodAdapter.getData();
+        if (data != null) {
+            for (Movie.Video vod : data) {
+                if (vod != null && vod.pic != null && !vod.pic.isEmpty()) {
+                    heroItems.add(vod);
+                    if (heroItems.size() >= 6) break;
+                }
+            }
+        }
+        if (heroItems.isEmpty()) {
+            heroLayout.setVisibility(View.GONE);
+            if (tvHistory != null) tvHistory.setNextFocusUpId(R.id.mGridViewCategory);
+            heroHandler.removeCallbacks(heroRotate);
+            return;
+        }
+        heroLayout.setVisibility(View.VISIBLE);
+        if (tvHistory != null) tvHistory.setNextFocusUpId(R.id.heroLayout);
+        if (heroIndex >= heroItems.size()) heroIndex = 0;
+        showHero(heroIndex, false);
+        heroHandler.removeCallbacks(heroRotate);
+        heroHandler.postDelayed(heroRotate, 5000);
+    }
+
+    private void showHero(int index, boolean animate) {
+        if (heroItems.isEmpty() || heroImage == null) return;
+        heroIndex = index;
+        final Movie.Video vod = heroItems.get(index);
+        Runnable apply = new Runnable() {
+            @Override
+            public void run() {
+                ImgUtil.load(vod.pic, heroImage, 14);
+                heroTitle.setText(vod.name == null ? "" : vod.name);
+                if (vod.note != null && !vod.note.isEmpty()) {
+                    heroRate.setText(vod.note);
+                    heroRate.setVisibility(View.VISIBLE);
+                } else {
+                    heroRate.setVisibility(View.GONE);
+                }
+                StringBuilder dots = new StringBuilder();
+                for (int i = 0; i < heroItems.size(); i++) {
+                    dots.append(i == heroIndex ? "●" : "○");
+                    if (i < heroItems.size() - 1) dots.append(" ");
+                }
+                heroDots.setText(dots.toString());
+                heroImage.animate().alpha(1f).setDuration(350).start();
+            }
+        };
+        if (animate) {
+            heroImage.animate().alpha(0.25f).setDuration(200).withEndAction(apply).start();
+        } else {
+            apply.run();
+        }
+    }
+
+    private void openHero() {
+        if (heroItems.isEmpty()) return;
+        if (ApiConfig.get().getSourceBeanList().isEmpty()) return;
+        Movie.Video vod = heroItems.get(heroIndex);
+        if (vod.id != null && !vod.id.isEmpty()) {
+            Bundle bundle = new Bundle();
+            bundle.putString("id", vod.id);
+            bundle.putString("sourceKey", vod.sourceKey);
+            if (vod.id.startsWith("msearch:")) {
+                bundle.putString("title", vod.name);
+                jumpActivity(FastSearchActivity.class, bundle);
+            } else {
+                jumpActivity(DetailActivity.class, bundle);
+            }
+        } else {
+            Intent newIntent;
+            if (Hawk.get(HawkConfig.FAST_SEARCH_MODE, false)) {
+                newIntent = new Intent(mContext, FastSearchActivity.class);
+            } else {
+                newIntent = new Intent(mContext, SearchActivity.class);
+            }
+            newIntent.putExtra("title", vod.name);
+            newIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            mActivity.startActivity(newIntent);
         }
     }
 
@@ -375,6 +541,7 @@ public class UserFragment extends BaseLazyFragment implements View.OnClickListen
 
     @Override
     public void onDestroy() {
+        heroHandler.removeCallbacks(heroRotate);
         super.onDestroy();
         EventBus.getDefault().unregister(this);
     }
