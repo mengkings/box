@@ -1,0 +1,29 @@
+{
+  "notice": "my影视：直播与点播均为自建源，可在设置里更换接口",
+  "sites": [
+    {
+      "key": "myvod",
+      "name": "my点播（自建）",
+      "type": 3,
+      "api": "./spider.js",
+      "ext": "./catalog.json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
+    }
+  ],
+  "lives": [
+    {
+      "name": "my直播（自建）",
+      "url": "https://cdn.jsdelivr.net/gh/mengkings/live-tv@main/live.m3u",
+      "epg": "https://live.fanmingming.com/e.xml",
+      "timeZone": "Asia/Shanghai"
+    }
+  ],
+  "parses": [],
+  "doh": [
+    {"name": "腾讯", "url": "https://doh.pub/dns-query"},
+    {"name": "阿里", "url": "https://dns.alidns.com/dns-query"},
+    {"name": "360", "url": "https://doh.360.cn/dns-query"}
+  ]
+}

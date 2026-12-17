@@ -11,10 +11,10 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.github.tvbox.osc.tk'
+        applicationId 'com.mengwei.tv'
         targetSdkVersion 28
-        versionCode 1
-        versionName "1.0.".concat(buildTime())
+        versionCode 100
+        versionName "1.0.0"
         multiDexEnabled true
         //设置room的Schema的位置
         javaCompileOptions {
@@ -28,10 +28,26 @@ android {
         exclude 'META-INF/DEPENDENCIES'
     }
 
+    signingConfigs {
+        release {
+            // 本地有 keystore 才签名；CI 环境无 keystore 时出未签名包，本地再签。
+            def ks = new File(rootDir, "../signing/mytv.keystore")
+            if (ks.exists()) {
+                def pw = new File(rootDir, "../signing/password.txt").text.trim()
+                storeFile ks
+                storePassword pw
+                keyAlias "mytv"
+                keyPassword pw
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled true
-
+            if (new File(rootDir, "../signing/mytv.keystore").exists()) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 

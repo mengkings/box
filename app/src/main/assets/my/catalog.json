@@ -1,0 +1,19 @@
+{
+  "categories": [
+    {"type_id": "movie", "type_name": "开源电影"},
+    {"type_id": "short", "type_name": "动画短片"}
+  ],
+  "items": [
+    {"id": "big-buck-bunny", "name": "大雄兔 Big Buck Bunny", "category": "movie", "year": "2008", "remarks": "CC 开源电影", "pic": "https://archive.org/services/img/BigBuckBunny_124", "desc": "Blender 基金会开源动画电影，CC-BY 授权。兔子被三只小动物欺负后展开反击。", "url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"},
+    {"id": "sintel", "name": "辛特尔 Sintel", "category": "movie", "year": "2010", "remarks": "CC 开源电影", "pic": "https://archive.org/services/img/Sintel", "desc": "Blender 基金会开源奇幻短片，CC-BY 授权。少女辛特尔寻找失踪的小龙。", "url": "https://archive.org/download/Sintel/sintel-2048-surround.mp4"},
+    {"id": "tears-of-steel", "name": "钢铁之泪 Tears of Steel", "category": "movie", "year": "2012", "remarks": "CC 开源电影", "pic": "https://archive.org/services/img/tears-of-steel_202601", "desc": "Blender 基金会开源科幻短片，CC-BY 授权。科学家重演四十年前的一幕，试图挽救未来。", "url": "https://archive.org/download/tears-of-steel_202601/Tears%20of%20Steel.mp4"},
+    {"id": "cosmos-laundromat", "name": "宇宙自助洗衣店 Cosmos Laundromat", "category": "movie", "year": "2015", "remarks": "CC 开源电影", "pic": "https://archive.org/services/img/CosmosLaundromatFirstCycle", "desc": "Blender 基金会开源动画短片，CC-BY 授权。", "url": "https://archive.org/download/cosmos-laundromat/Cosmos%20Laundromat.mp4"},
+    {"id": "elephants-dream", "name": "大象之梦 Elephants Dream", "category": "movie", "year": "2006", "remarks": "CC 开源电影", "pic": "https://archive.org/services/img/ElephantsDream", "desc": "世界第一部开源电影，CC-BY 授权。", "url": "https://archive.org/download/ElephantsDream/ed_hd.mp4"},
+    {"id": "spring", "name": "春 Spring", "category": "short", "year": "2019", "remarks": "CC 动画短片", "pic": "https://archive.org/services/img/spring_blenderopenmovie", "desc": "Blender Studio 开源动画短片，CC-BY 授权。牧羊少女与爱犬面对远古神灵。", "url": "https://archive.org/download/spring_blenderopenmovie/Spring%20-%20Blender%20Open%20Movie%20-%20YouTube.mp4"},
+    {"id": "agent-327", "name": "特工327 Agent 327", "category": "short", "year": "2017", "remarks": "CC 动画短片", "pic": "https://archive.org/services/img/agent327operationbarbershop", "desc": "Blender Studio 开源动画短片，CC-BY 授权。特工在理发店的秘密行动。", "url": "https://archive.org/download/agent327operationbarbershop/agent327.mp4"},
+    {"id": "sprite-fright", "name": "雪碧惊魂 Sprite Fright", "category": "short", "year": "2021", "remarks": "CC 动画短片", "pic": "https://archive.org/services/img/sprite-fright", "desc": "Blender Studio 开源恐怖喜剧短片，CC-BY 授权。", "url": "https://archive.org/download/sprite-fright/Sprite%20Fright%20-%20Open%20Movie%20by%20Blender%20Studio-804p.mp4"},
+    {"id": "coffee-run", "name": "咖啡快跑 Coffee Run", "category": "short", "year": "2020", "remarks": "CC 动画短片", "pic": "https://archive.org/services/img/coffee_202209", "desc": "Blender Studio 开源动画短片，CC-BY 授权。", "url": "https://archive.org/download/coffee_202209/coffee.mp4"},
+    {"id": "caminandes-2", "name": "羊驼2 Caminandes: Gran Dillama", "category": "short", "year": "2013", "remarks": "CC 动画短片", "pic": "https://archive.org/services/img/Caminandes2GranDillama", "desc": "Blender 基金会开源动画短片，CC-BY 授权。羊驼与犰狳争食。", "url": "https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4"},
+    {"id": "caminandes-3", "name": "羊驼3 Caminandes: Llamigos", "category": "short", "year": "2016", "remarks": "CC 动画短片", "pic": "https://archive.org/services/img/CaminandesLlamigos", "desc": "Blender 基金会开源动画短片，CC-BY 授权。", "url": "https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4"}
+  ]
+}

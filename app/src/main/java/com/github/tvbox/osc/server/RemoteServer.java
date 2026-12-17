@@ -174,6 +174,14 @@ public class RemoteServer extends NanoHTTPD {
                             } else {
                                 return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.OK, NanoHTTPD.MIME_PLAINTEXT, fileList(root, f));
                             }
+                        } else if (!f.contains("..")) {
+                            // my影视: fall back to bundled assets (assets/my/* default config & spider)
+                            try {
+                                InputStream asset = mContext.getAssets().open(f);
+                                return NanoHTTPD.newChunkedResponse(NanoHTTPD.Response.Status.OK, "application/octet-stream", asset);
+                            } catch (Throwable assetError) {
+                                return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, NanoHTTPD.MIME_PLAINTEXT, "File " + file + " not found!");
+                            }
                         } else {
                             return NanoHTTPD.newFixedLengthResponse(NanoHTTPD.Response.Status.INTERNAL_ERROR, NanoHTTPD.MIME_PLAINTEXT, "File " + file + " not found!");
                         }
