@@ -16,3 +16,13 @@ gradle.buildFinished { result ->
         println "::error title=MYTV_BUILD_FAILURE::" + text.take(1800)
     }
 }
+
+// my影视 CI fix: chaquo plugin reads local.properties at configuration time;
+// generate it from ANDROID_HOME when missing (CI runners have no local.properties)
+def localProps = new File(rootDir, 'local.properties')
+if (!localProps.exists()) {
+    def sdkDir = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+    if (sdkDir) {
+        localProps.text = "sdk.dir=" + sdkDir.replace('\\', '/') + "\n"
+    }
+}
