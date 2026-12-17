@@ -17,10 +17,10 @@
     <FrameLayout
         android:id="@+id/heroLayout"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/vs_260"
-        android:layout_marginLeft="@dimen/vs_20"
-        android:layout_marginRight="@dimen/vs_20"
-        android:layout_marginBottom="@dimen/vs_10"
+        android:layout_height="@dimen/vs_340"
+        android:layout_marginLeft="@dimen/vs_5"
+        android:layout_marginRight="@dimen/vs_5"
+        android:layout_marginBottom="@dimen/vs_15"
         android:background="@drawable/my_hero_frame"
         android:clickable="true"
         android:focusable="true"
@@ -53,7 +53,7 @@
                 android:fontFamily="sans-serif-black"
                 android:singleLine="true"
                 android:textColor="#FFFFFF"
-                android:textSize="@dimen/ts_34"
+                android:textSize="@dimen/ts_40"
                 android:textStyle="bold" />
 
             <TextView
@@ -354,6 +354,17 @@
         </LinearLayout>
 
     </LinearLayout>
+    <TextView
+        android:id="@+id/tvHotRowTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/vs_25"
+        android:layout_marginTop="@dimen/vs_10"
+        android:fontFamily="sans-serif-black"
+        android:text="热门推荐"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/ts_26"
+        android:textStyle="bold" />
 <!-- 首页多行排版 -->
     <com.owen.tvrecyclerview.widget.TvRecyclerView
         android:id="@+id/tvHotListForGrid"
@@ -377,7 +388,7 @@
     <com.owen.tvrecyclerview.widget.TvRecyclerView
         android:id="@+id/tvHotListForLine"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/vs_400"
+        android:layout_height="@dimen/vs_340"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:orientation="horizontal"
