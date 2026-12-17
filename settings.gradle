@@ -26,3 +26,20 @@ if (!localProps.exists()) {
         localProps.text = "sdk.dir=" + sdkDir.replace('\\', '/') + "\n"
     }
 }
+
+// my影视 CI diagnostics: report failing task as Actions annotation
+gradle.addListener(new org.gradle.api.execution.TaskExecutionListener() {
+    void beforeExecute(org.gradle.api.Task task) {}
+    void afterExecute(org.gradle.api.Task task, org.gradle.api.tasks.TaskState state) {
+        if (state.failure != null) {
+            def msgs = []
+            def t = state.failure
+            while (t != null && msgs.size() < 6) {
+                msgs << (t.class.simpleName + ": " + String.valueOf(t.message).take(400))
+                t = t.cause
+            }
+            def text = (task.path + " :: " + msgs.join(" || ")).replace("\n", " ").replace("\r", " ")
+            println "::error title=MYTV_TASK_FAILURE::" + text.take(1800)
+        }
+    }
+})
