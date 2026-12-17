@@ -204,3 +204,23 @@ dependencies {
         }
     }
 }
+
+// my影视 CI: workflow collects APKs from outputs/apk/<abi>/generic/normal/release,
+// AGP writes to outputs/apk/<abi>GenericNormal/release; mirror them after assemble.
+afterEvaluate {
+    [['Arm64', 'arm64'], ['Armeabi', 'armeabi']].each { pair ->
+        def cap = pair[0]
+        def abi = pair[1]
+        def t = tasks.findByName("assemble${cap}GenericNormalRelease")
+        if (t != null) {
+            t.doLast {
+                def src = new File(buildDir, "outputs/apk/${abi}GenericNormal/release")
+                def dst = new File(buildDir, "outputs/apk/${abi}/generic/normal/release")
+                dst.mkdirs()
+                def apks = src.listFiles()?.findAll { it.name.endsWith('.apk') } ?: []
+                apks.each { f -> new File(dst, f.name).bytes = f.bytes }
+                println "::warning title=MYTV_APK_PATH::" + src.absolutePath + " -> " + dst.absolutePath + " files=" + apks.collect { it.name }.join(',')
+            }
+        }
+    }
+}
